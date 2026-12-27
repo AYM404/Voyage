@@ -1,14 +1,30 @@
 # Voyage
 
+**Did changing that graphics setting actually help?** Voyage compares game benchmarks so you can see where FPS dropped and whether the second run was faster. With a frame-by-frame recording, you can also spot pauses that average FPS can hide.
+
+Import a MangoHud CSV or open **Explore demo** to try seven sample runs. Your recordings and reports stay on your computer. No account or internet connection is required to analyze them.
+
 [![Download Voyage for Linux and Windows](docs/download.svg)](https://github.com/AYM404/Voyage/releases/latest)
 
 [Installation guide](INSTALL.md) · [Latest GitHub release](https://github.com/AYM404/Voyage/releases/latest)
 
-Choose one package from the release assets. On Ubuntu or Kubuntu, start with the Debian package. Windows supports benchmark analysis only.
+**Linux** includes benchmark analysis and live GPUBridge monitoring. **Windows** supports analysis, comparisons, history and export.
 
-Understand your performance. Improve your gameplay.
+![Voyage dashboard showing the Aster Rally demo, a 60 FPS goal, 1% low and a frame rate chart](docs/media/dashboard.png)
 
-Voyage analyzes game benchmarks on Linux and Windows. Import a MangoHud recording, get plain-language suggestions, and compare another recording after changing one setting. The app never modifies games, drivers or power settings.
+## See Voyage in action
+
+### Pick one setting to test
+
+In this synthetic Need for Speed Heat example, changing the recorded Resolution Scale updates the suggested value for the next run. You decide what to try in the game. Voyage never modifies games, drivers or power settings.
+
+![The recorded resolution scale changes from 100% to 80% and Voyage updates its next-run suggestion](docs/media/settings.gif)
+
+### Compare the same route
+
+The solid line shows the original recording. The dashed line shows the second run. Watch the verdict change as the demo switches between a faster run, a near tie and a slower run. These are synthetic examples, not measured gains.
+
+![Voyage compares three demo runs against the same original and updates the FPS chart and verdict](docs/media/compare.gif)
 
 ## Start here
 
@@ -20,6 +36,10 @@ Voyage analyzes game benchmarks on Linux and Windows. Import a MangoHud recordin
 ## Check a game without a log on Linux
 
 Open the game, choose **My Computer → Start 30-second check**, then switch back to play. Voyage checks CPU usage, the busiest logical CPU, GPU load where available and memory pressure. It reports peaks and how often readings were high. This check covers the whole machine and runs while minimized. You can cancel it in My Computer. Results stay in memory until the next check or exit.
+
+![GPUBridge check in WSL showing CPU and memory results, with GPU usage unavailable](docs/media/hardware.png)
+
+*This check ran inside Windows Subsystem for Linux. The guest provided CPU and memory readings but no usable GPU load. Run Voyage on native Linux to check the hardware your game uses.*
 
 For FPS, import the original CSV. If you already have a saved report from an earlier build, reimport the raw log for new sample-level analysis. Old summaries lack individual GPU readings. Keep just one copy in each comparison.
 

@@ -1,5 +1,9 @@
 # Voyage progress
 
+## GitHub project overview
+
+Added a repository description, dashboard and Linux hardware screenshots, and two animated walkthroughs to the README. The dashboard and comparison use the built-in demo. The settings example uses a synthetic CSV. The Linux screenshot shows a WSL guest check. No installer changes.
+
 ## GitHub distribution
 
 The owner authorized publication of Voyage 0.1.0 to AYM404/Voyage. The first release uses the locally tested unsigned builds described below. GitHub Actions checks are separate. The draft job leaves an existing release untouched. Earlier entries describe the state at the time of testing.
