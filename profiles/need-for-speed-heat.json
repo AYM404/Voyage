@@ -1,0 +1,20 @@
+{
+  "name": "Need for Speed Heat",
+  "aliases": ["Need for Speed: Heat", "NFS Heat"],
+  "version": 1,
+  "verified": "2026-12-27",
+  "graphicsAPIs": ["DirectX 11"],
+  "upscaling": [],
+  "settings": ["Resolution Scale", "Shadow Quality"],
+  "intensive": ["Resolution Scale"],
+  "experiment": {
+    "setting": "Resolution Scale",
+    "tradeoff": "Distant objects and road markings may look softer.",
+    "validation": "Repeat the same route in the same car, keeping day or night unchanged."
+  },
+  "sources": [
+    "https://www.ghostarrow.com/need-for-speed-heat-fps-boost-guide",
+    "https://www.dsogaming.com/pc-performance-analyses/need-for-speed-heat-pc-performance-analysis/",
+    "https://store.steampowered.com/app/1222680/Need_for_Speed_Heat/"
+  ]
+}

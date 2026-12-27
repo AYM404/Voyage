@@ -1,0 +1,5 @@
+os,cpu,gpu,ram,kernel,driver,cpuscheduler
+Demo Linux,Demo CPU,Demo GPU,16 GiB,Example,Example,Example
+fps,frametime,cpu_load,cpu_power,gpu_load,cpu_temp,gpu_temp,gpu_core_clock,gpu_mem_clock,gpu_vram_used,gpu_power,ram_used,swap_used,process_rss,cpu_mhz,elapsed
+100,10,40,32,90,65,78,2400,1000,3,120,10,0,2,4300,15000000
+50,20,50,34,98,63,76,2200,1000,4,110,11,0,2,4500,515000000

@@ -1,0 +1,20 @@
+{
+  "name": "Cyberpunk 2077",
+  "aliases": ["Cyberpunk2077"],
+  "version": 1,
+  "verified": "2026-12-27",
+  "graphicsAPIs": ["DirectX 12"],
+  "upscaling": ["NVIDIA DLSS", "AMD FSR", "Intel XeSS"],
+  "settings": ["Volumetric Fog Resolution"],
+  "intensive": ["Volumetric Fog Resolution"],
+  "experiment": {
+    "setting": "Volumetric Fog Resolution",
+    "tradeoff": "Fog and light beams may look less detailed.",
+    "validation": "Replay the same foggy scene with the same weather and camera path."
+  },
+  "sources": [
+    "https://www.tomshardware.com/news/cyberpunk-2077-pc-benchmarks-settings-performance-analysis",
+    "https://www.cyberpunk.net/en/news/51674/update-2-3-patch-notes",
+    "https://store.steampowered.com/app/1091500/Cyberpunk_2077/"
+  ]
+}

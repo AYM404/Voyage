@@ -1,0 +1,30 @@
+[package]
+name = "voyage"
+version = "0.1.0"
+edition = "2024"
+description = "Local gaming benchmark analysis and comparison"
+authors = ["Voyage contributors"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = {version="3.1", features= ["v2_16"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = true
+opt-level = 2

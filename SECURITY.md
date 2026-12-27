@@ -1,0 +1,5 @@
+# Security and privacy
+
+No accounts, telemetry uploads, remote assets, shell plugin or web content. Production Tauri permits local assets and IPC. The native API reads a fixed hardware inventory, samples documented counters, accesses one application database and shows a native save dialog for HTML, JSON or CSV. It does not accept a caller-supplied destination. Reports are written to a sibling temporary file and renamed. Protect local history using your normal operating system permissions. Data is not encrypted.
+
+Only import UTF-8 recordings you intend to use. The worker enforces bounded records, units, finite numbers and a fixed header vocabulary. Imported strings are treated as text. Report output escapes markup and guards spreadsheet formula prefixes. Notes, runtime text, free-form configuration, original filenames and CSV system preambles are excluded. Reports include a game name and select hardware labels. Avoid personal names in game titles and review exports before sharing. Never include private recordings, usernames, keys or machine paths in public bug reports. Report sensitive defects privately to the project maintainer before disclosure.

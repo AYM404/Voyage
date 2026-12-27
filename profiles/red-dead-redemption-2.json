@@ -1,0 +1,20 @@
+{
+  "name": "Red Dead Redemption 2",
+  "aliases": ["RDR2", "RDR 2"],
+  "version": 1,
+  "verified": "2026-12-27",
+  "graphicsAPIs": ["Vulkan", "DirectX 12"],
+  "upscaling": ["NVIDIA DLSS"],
+  "settings": ["Reflection Quality", "Resolution Scale"],
+  "intensive": ["Reflection Quality"],
+  "experiment": {
+    "setting": "Reflection Quality",
+    "tradeoff": "Reflections in windows and puddles may lose detail.",
+    "validation": "Repeat the same route past shop windows at the same time of day."
+  },
+  "sources": [
+    "https://www.shacknews.com/article/115067/red-dead-redemption-2-pc-graphics-settings-guide",
+    "https://www.computerbase.de/artikel/gaming/red-dead-redemption-2-benchmark-test.69815/seite-2",
+    "https://www.nvidia.com/en-us/geforce/news/red-dead-redemption-2-nvidia-dlss-upgrade-out-now/"
+  ]
+}

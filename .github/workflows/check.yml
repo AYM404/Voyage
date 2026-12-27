@@ -1,0 +1,112 @@
+name: Voyage packages
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    name: Test and package ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            runner: ubuntu-24.04
+            bundles: deb,appimage
+          - platform: windows
+            runner: windows-2022
+            bundles: nsis
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+      APPIMAGE_EXTRACT_AND_RUN: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/distribution.mjs check
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf xdotool xvfb xauth
+      - run: rustup update stable && rustup default stable && rustup component add clippy rustfmt
+      - run: npm ci
+      - run: npm run lint && npm test && npm run offline
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - run: npm run e2e && node tests/browser.mjs --offline
+      - working-directory: src-tauri
+        run: cargo fmt --check && cargo test --locked && cargo clippy --locked --all-targets -- -D warnings
+      - name: Build native x64 installers after checks
+        run: npm run tauri -- build --bundles ${{ matrix.bundles }} --config src-tauri/ci.conf.json
+      - run: node scripts/distribution.mjs ${{ matrix.platform }}
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1280x850x24" bash scripts/smoke-linux.sh
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/smoke-windows.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: voyage-${{ matrix.platform }}
+          path: artifacts/${{ matrix.platform }}/
+          if-no-files-found: error
+          compression-level: 0
+
+  verify:
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: voyage-*
+          path: artifacts/combined
+          merge-multiple: true
+      - run: node scripts/distribution.mjs combine
+      - run: sha256sum -c SHA256SUMS
+        working-directory: artifacts/combined
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-voyage
+          path: artifacts/combined/
+          if-no-files-found: error
+          compression-level: 0
+
+  draft:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'AYM404/Voyage'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: verified-voyage
+          path: assets
+      - name: Prepare an unpublished draft for owner review
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum -c SHA256SUMS
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Voyage $TAG" --notes-file INSTALL.md ./*
